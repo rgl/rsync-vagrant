@@ -9,7 +9,7 @@ Install the [windows-2025-uefi-amd64 vagrant box](https://github.com/rgl/windows
 Build the `rsync-vagrant-<version>-<date>.zip` file:
 
 ```bash
-vagrant up --no-destroy-on-error --provider=libvirt
+vagrant up --no-destroy-on-error --no-tty --provider=libvirt 2>&1 | tee build.log
 ls -laF rsync-vagrant-*.zip
 vagrant destroy -f
 ```
