@@ -33,7 +33,6 @@ mkdir C:\tmp\test | Out-Null
         --verbose `
         --archive `
         --delete `
-        --compress `
         --copy-links `
         --no-owner `
         --no-group `

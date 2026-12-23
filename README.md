@@ -20,7 +20,7 @@ Download a release, e.g.:
 
 ```powershell
 # see https://github.com/rgl/rsync-vagrant/releases
-$version = "3.4.1-20250411"
+$version = "3.5.2-20261223"
 $url = "https://github.com/rgl/rsync-vagrant/releases/download/v$version/rsync-vagrant-$version.zip"
 $d = "$PWD\tmp\rsync"
 $z = "$d\rsync.zip"
@@ -38,12 +38,13 @@ In Windows PowerShell, you can synchronize two local directories as, e.g.:
 
 **NB** You cannot use a path with a Windows drive letter, e.g., instead of `c:\` use `/cygdrive/c/`.
 
+**NB** You cannot use the `--compress` parameter; it will fail with the `rsync: [Receiver] safe_write failed to write 1 bytes to socket: Resource temporarily unavailable (11)` error.
+
 ```powershell
 &"$d/rsync.exe" `
     --verbose `
     --archive `
     --delete `
-    --compress `
     --copy-links `
     --no-owner `
     --no-group `
