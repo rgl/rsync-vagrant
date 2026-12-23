@@ -59,14 +59,22 @@ git config --global mergetool.meld.cmd '\"C:/Program Files (x86)/Meld/Meld.exe\"
 # install msys2.
 choco install -y msys2 --params '/NoPath'
 
-# configure the msys2 launcher to let the shell inherith the PATH.
+# configure the msys2 launchers to let the shell inherit the PATH.
 $msys2BasePath = 'C:\tools\msys64'
-$msys2ConfigPath = "$msys2BasePath\msys2.ini"
-[IO.File]::WriteAllText(
-    $msys2ConfigPath,
-    ([IO.File]::ReadAllText($msys2ConfigPath) `
-        -replace '#?(MSYS2_PATH_TYPE=).+','$1inherit')
-)
+@(
+    'clang64.ini'
+    'mingw32.ini'
+    'mingw64.ini'
+    'msys2.ini'
+    'ucrt64.ini'
+) | ForEach-Object {
+    $msys2ConfigPath = "$msys2BasePath\$_"
+    [IO.File]::WriteAllText(
+        $msys2ConfigPath,
+        ([IO.File]::ReadAllText($msys2ConfigPath) `
+            -replace '#?(MSYS2_PATH_TYPE=).+','$1inherit')
+    )
+}
 
 # configure msys2 to mount C:\Users at /home.
 [IO.File]::WriteAllText(
@@ -159,13 +167,13 @@ EOF
 # remove the default desktop shortcuts.
 del C:\Users\Public\Desktop\*.lnk
 
-# add MSYS2 shortcut to the Desktop and Start Menu.
+# add MINGW64 shortcut to the Desktop and Start Menu.
 Install-ChocolateyShortcut `
-  -ShortcutFilePath "$env:USERPROFILE\Desktop\MSYS2 Bash.lnk" `
+  -ShortcutFilePath "$env:USERPROFILE\Desktop\MINGW64 Bash.lnk" `
   -TargetPath 'C:\tools\msys64\mingw64.exe' `
   -WorkingDirectory $env:USERPROFILE
 Install-ChocolateyShortcut `
-  -ShortcutFilePath "C:\Users\All Users\Microsoft\Windows\Start Menu\Programs\MSYS2 Bash.lnk" `
+  -ShortcutFilePath "C:\Users\All Users\Microsoft\Windows\Start Menu\Programs\MINGW64 Bash.lnk" `
   -TargetPath 'C:\tools\msys64\mingw64.exe' `
   -WorkingDirectory $env:USERPROFILE
 
@@ -188,7 +196,7 @@ New-Item -Path HKCU:Software\Microsoft\Windows\CurrentVersion\Explorer\CabinetSt
 
 # never combine the taskbar buttons.
 #
-# possibe values:
+# possible values:
 #   0: always combine and hide labels (default)
 #   1: combine when taskbar is full
 #   2: never combine
